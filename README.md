@@ -5,11 +5,12 @@ und zeigt alle Flüge, die mindestens 25 % unter dem normalen Preis liegen.
 
 ## So funktioniert es
 
-1. Jeden Morgen startet GitHub das Programm (kostenlos, dein Computer muss nicht an sein).
-2. Es fragt über SerpApi die Google-Flights-Preise ab – wichtige Ziele täglich,
-   kleinere seltener, jeden Tag mit anderen Reisedaten.
-3. Google liefert zu jedem Flug die normale Preisspanne. Liegt der Preis mindestens
-   25 % darunter, ist es ein Deal.
+1. Zweimal am Tag startet GitHub das Programm (kostenlos, dein Computer muss nicht an sein).
+2. **Kostenloser Scan** über Travelpayouts: alle 41 Ziele, jeweils die nächsten 6 Monate.
+   Strecken, die deutlich unter ihrem üblichen Preis liegen, werden Kandidaten.
+3. **Live-Prüfung** über SerpApi (Google Flights): zuerst die Kandidaten, dann die normale
+   Runde. Google liefert die normale Preisspanne – liegt der Preis mindestens 25 % darunter,
+   ist es ein Deal.
 4. Alles wird in `data/` gespeichert, die Übersicht landet in `docs/index.html`
    und wird als Webseite veröffentlicht.
 
@@ -25,20 +26,21 @@ und zeigt alle Flüge, die mindestens 25 % unter dem normalen Preis liegen.
    „Add file“ → „Create new file“, als Namen `.github/workflows/dealfinder.yml`
    eintippen und den Inhalt der Datei hineinkopieren.
 4. **Schlüssel hinterlegen**: Settings → Secrets and variables → Actions →
-   „New repository secret“. Name: `SERPAPI_KEY`, Wert: dein Schlüssel aus dem
-   SerpApi-Dashboard („Your private API key“).
-5. **Webseite einschalten**: Settings → Pages → Source: „GitHub Actions“.
+   „New repository secret“:
+   - `SERPAPI_KEY` = Schlüssel aus dem SerpApi-Dashboard („Your private API key“)
+   - `TRAVELPAYOUTS_TOKEN` = Token aus Travelpayouts → Profil → API token
+5. **Webseite einschalten**: Settings → Pages → Source: „Deploy from a branch“,
+   Branch `main`, Ordner `/docs`.
 6. **Erster Lauf**: Reiter „Actions“ → „Flyfare Deal-Finder“ → „Run workflow“.
 7. Die Übersicht findest du danach unter
    `https://DEIN-NAME.github.io/flyfare-dealfinder/`.
 
 ## Wie viele Suchen?
 
-- Kostenloser SerpApi-Plan: 250 Suchen im Monat → Standard sind 8 Suchen pro Tag.
-  Dann kommt jedes Ziel ungefähr alle 5 Tage dran.
-- Alle 41 Ziele nach Plan brauchen ca. 700 Suchen im Monat → bezahlter Plan.
-  Dann unter Settings → Secrets and variables → Actions → Variables eine Variable
-  `MAX_SEARCHES` mit z. B. `30` anlegen.
+- Der Scan über Travelpayouts ist kostenlos: 246 Abfragen pro Lauf.
+- SerpApi kostenlos: 250 Suchen im Monat → 4 Live-Prüfungen pro Lauf, 2 Läufe am Tag.
+- Mit bezahltem SerpApi-Plan unter Settings → Secrets and variables → Actions → Variables
+  eine Variable `MAX_SEARCHES` mit z. B. `80` anlegen.
 
 ## Anpassen
 

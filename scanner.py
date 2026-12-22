@@ -1,0 +1,107 @@
+"""Kostenloser Vorfilter: Travelpayouts liefert pro Abfrage die günstigsten
+Hin- und Rückflüge eines ganzen Monats. Daraus suchen wir Kandidaten, die
+danach mit SerpApi (live, mit Googles Preisspanne) nachgeprüft werden."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import statistics
+import time
+import urllib.parse
+import urllib.request
+
+from . import config
+
+
+def months_ahead(today: dt.date, n: int) -> list[str]:
+    out, y, m = [], today.year, today.month
+    for _ in range(n):
+        out.append(f"{y:04d}-{m:02d}")
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return out
+
+
+def fetch_month(dest: str, month: str, token: str) -> list[dict]:
+    params = {
+        "origin": config.ORIGIN,
+        "destination": dest,
+        "departure_at": month,
+        "one_way": "false",
+        "currency": "eur",
+        "sorting": "price",
+        "limit": 30,
+    }
+    req = urllib.request.Request(
+        config.TRAVELPAYOUTS_URL + "?" + urllib.parse.urlencode(params),
+        headers={"X-Access-Token": token, "Accept-Encoding": "identity"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return data.get("data") or []
+
+
+def cheapest(offers: list[dict]) -> dict | None:
+    """Günstigstes Angebot mit Hin- und Rückflug und gültigen Daten."""
+    ok = [o for o in offers
+          if isinstance(o.get("price"), (int, float)) and o.get("departure_at") and o.get("return_at")]
+    return min(ok, key=lambda o: o["price"]) if ok else None
+
+
+def to_row(dest: str, month: str, offer: dict, checked_at: str) -> dict:
+    return {
+        "checked_at": checked_at,
+        "dest": dest,
+        "month": month,
+        "price": offer["price"],
+        "outbound": offer["departure_at"][:10],
+        "inbound": offer["return_at"][:10],
+        "airline": offer.get("airline"),
+        "transfers": offer.get("transfers"),
+    }
+
+
+def scan(token: str, today: dt.date, checked_at: str, pause: float = 0.15) -> tuple[list[dict], int]:
+    rows, errors = [], 0
+    months = months_ahead(today, config.SCAN_MONTHS_AHEAD)
+    for dest in config.DESTINATIONS:
+        for month in months:
+            try:
+                best = cheapest(fetch_month(dest, month, token))
+            except Exception as e:  # Netzwerk, Limit, kaputte Antwort
+                errors += 1
+                print(f"  Scan {dest} {month}: Fehler – {e}")
+                continue
+            if best:
+                row = to_row(dest, month, best, checked_at)
+                if row["outbound"] > today.isoformat():
+                    rows.append(row)
+            time.sleep(pause)
+    return rows, errors
+
+
+def usual_price(dest: str, rows: list[dict]) -> float | None:
+    """Üblicher Preis einer Strecke = Median aller gescannten Monatsbestpreise."""
+    prices = [r["price"] for r in rows if r["dest"] == dest]
+    return statistics.median(prices) if len(prices) >= 3 else None
+
+
+def candidates(current: list[dict], history: list[dict]) -> list[dict]:
+    """Scan-Treffer, die deutlich unter dem üblichen Preis der Strecke liegen."""
+    pool = history + current
+    out = []
+    for r in current:
+        usual = usual_price(r["dest"], pool)
+        if not usual:
+            continue
+        discount = 1 - r["price"] / usual
+        if discount >= config.SCAN_MIN_DISCOUNT:
+            out.append({**r, "usual": round(usual), "scan_discount": round(discount, 3),
+                        "dest_name": config.DESTINATIONS[r["dest"]][0]})
+    return sorted(out, key=lambda c: -c["scan_discount"])
+
+
+def trim(history: list[dict], today: dt.date) -> list[dict]:
+    cutoff = (today - dt.timedelta(days=config.SCAN_KEEP_DAYS)).isoformat()
+    return [h for h in history if h["checked_at"][:10] >= cutoff]
