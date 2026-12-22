@@ -1,0 +1,53 @@
+name: Flyfare Deal-Finder
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # jeden Tag ca. 06:17 Uhr deutscher Zeit (Winter)
+  workflow_dispatch: {}     # Knopf "Run workflow" zum Starten von Hand
+
+concurrency:
+  group: dealfinder
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Preise abfragen und Deals finden
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          MAX_SEARCHES: ${{ vars.MAX_SEARCHES || '8' }}
+        run: python -m dealfinder run
+      - name: Ergebnisse speichern
+        run: |
+          git config user.name "flyfare-bot"
+          git config user.email "flyfare-bot@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Preise vom $(date +%F)"
+          git push
+
+  pages:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
