@@ -1,1 +1,0 @@
-"""Flyfare Deal-Finder."""
