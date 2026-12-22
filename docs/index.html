@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flyfare Deal-Übersicht</title>
+<style>
+:root{--bg:#F7F8FA;--card:#FFFFFF;--line:#E6EAF0;--ink:#0F2A55;--muted:#5A6B85;--blue:#123E8C;--on-blue:#FFFFFF;--orange:#FF6A13;--deal:#C2410C;--good:#0F7B4F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1424;--card:#121E33;--line:#22324D;--ink:#E8EEF8;--muted:#9BAAC2;--blue:#3B74D9;--on-blue:#FFFFFF;--orange:#FF8A3D;--deal:#FF9A5C;--good:#4CC38A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:28px;letter-spacing:-.02em;margin:24px 0 4px}
+h2{font-size:20px;letter-spacing:-.01em;margin:36px 0 12px}
+.muted{color:var(--muted)}
+.demo{background:#FFF4E5;color:#7A3A00;border:1px solid #F5C98F;padding:10px 14px;border-radius:12px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.deal .route{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--blue)}
+.deal .price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.deal .price s{font-size:16px;font-weight:500;color:var(--muted);margin-left:6px}
+.badge{align-self:flex-start;background:var(--orange);color:#0B1F42;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px}
+.btn{display:inline-block;margin-top:6px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px;align-self:flex-start}
+.btn:hover{filter:brightness(1.1)}
+.small{font-size:14px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.low{color:var(--good);font-weight:700}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><svg width="150" height="52" viewBox="0 0 320 110" role="img" aria-label="flyfare"><circle cx="50" cy="55" r="38" fill="var(--blue)"/><path d="M20 74 Q44 30 80 36" fill="none" stroke="var(--on-blue)" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="36" r="7" fill="var(--orange)"/><text x="104" y="72" font-family="Inter, system-ui, sans-serif" font-size="50" font-weight="800" fill="var(--ink)" letter-spacing="-2.6">flyfare</text></svg><span class="muted small">Stand: 22.12.2026 22:23 UTC</span></header>
+
+<h1>Deal-Übersicht ab Frankfurt</h1>
+<p class="muted">Nur für dich: Hier landen alle Flüge, die mindestens 25 % unter dem normalen Preis liegen. Prüfe jeden Deal kurz bei Google Flights, bevor du ihn verschickst.</p>
+<div class="stats">
+  <div class="stat"><b>0</b><span class="muted small">aktive Deals</span></div>
+  <div class="stat"><b>8</b><span class="muted small">gespeicherte Preise</span></div>
+  <div class="stat"><b>8 / 41</b><span class="muted small">Ziele schon geprüft</span></div>
+</div>
+<h2>Aktuelle Deals</h2>
+<div class="deals"><div class="empty">Noch keine Deals gefunden. Sobald ein Flug mindestens 25 % unter dem Normalpreis liegt, erscheint er hier.</div></div>
+<h2>Letzter Preis je Ziel</h2>
+<div class="tbl"><table><thead><tr><th>Ziel</th><th>Reisedaten</th><th>Preis</th><th>Normal laut Google</th><th>Einschätzung</th><th>Airline</th><th>Geprüft</th></tr></thead><tbody><tr><td>Adana-Mersin (Çukurova) (COV)</td><td>08.06.2027 – 29.06.2027</td><td class="num">225 €</td><td class="num">215–370 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
+<tr><td>Antalya (AYT)</td><td>30.03.2027 – 13.04.2027</td><td class="num">176 €</td><td class="num">135–290 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
+<tr><td>Bodrum (BJV)</td><td>27.04.2027 – 18.05.2027</td><td class="num">211 €</td><td class="num">145–245 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr>
+<tr><td>Dalaman (DLM)</td><td>26.01.2027 – 02.02.2027</td><td class="num">207 €</td><td class="num">150–235 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
+<tr><td>Diyarbakır (DIY)</td><td>12.01.2027 – 16.01.2027</td><td class="num">279 €</td><td class="num">–</td><td>–</td><td>Pegasus</td><td>22.12.2026</td></tr>
+<tr><td>Izmir (ADB)</td><td>16.02.2027 – 23.02.2027</td><td class="num">171 €</td><td class="num">125–175 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr>
+<tr><td>Kayseri (ASR)</td><td>02.03.2027 – 16.03.2027</td><td class="num">204 €</td><td class="num">165–340 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
+<tr><td>Sivas (VAS)</td><td>12.01.2027 – 16.01.2027</td><td class="num">245 €</td><td class="num">190–255 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr></tbody></table></div>
+</div>
+</body>
+</html>
