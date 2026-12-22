@@ -46,7 +46,8 @@ def latest_rows(history: list[dict]) -> str:
         if h["dest"] not in latest or h["checked_at"] > latest[h["dest"]]["checked_at"]:
             latest[h["dest"]] = h
     rows = []
-    for h in sorted(latest.values(), key=lambda r: r["dest_name"]):
+    rank = {code: i for i, code in enumerate(config.DESTINATIONS)}
+    for h in sorted(latest.values(), key=lambda r: rank.get(r["dest"], 999)):
         lo, hi = h.get("typical_low"), h.get("typical_high")
         rng = f"{round(lo)}–{round(hi)} €" if lo and hi else "–"
         level = {"low": "günstig", "typical": "normal", "high": "teuer"}.get(h.get("price_level") or "", "–")

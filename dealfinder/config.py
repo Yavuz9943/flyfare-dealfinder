@@ -8,55 +8,36 @@ liest alles von hier.
 ORIGIN = "FRA"
 ORIGIN_NAME = "Frankfurt"
 
-# Ziele: IATA-Code -> (Name, Stufe)
+# Ziele, sortiert nach geschätzter Nachfrage ab Deutschland (wichtigste zuerst).
+# IATA-Code -> (Name, Stufe)
 #   A = jeden Tag prüfen
 #   B = jeden 2. Tag
 #   C = 2x pro Woche (Montag und Donnerstag)
+# Kleine Flughäfen mit wenig Verbindungen sind bewusst raus (bei Bedarf wieder rein).
 DESTINATIONS = {
-    # Stufe A – große Ziele
+    # Stufe A – größte Nachfrage
+    "AYT": ("Antalya", "A"),
     "IST": ("Istanbul Airport", "A"),
     "SAW": ("Istanbul Sabiha Gökçen", "A"),
-    "AYT": ("Antalya", "A"),
-    "ESB": ("Ankara", "A"),
     "ADB": ("Izmir", "A"),
-    "COV": ("Adana-Mersin (Çukurova)", "A"),
+    "ESB": ("Ankara", "A"),
     "ASR": ("Kayseri", "A"),
     "GZT": ("Gaziantep", "A"),
-    "TZX": ("Trabzon", "A"),
-    "DIY": ("Diyarbakır", "A"),
-    "DLM": ("Dalaman", "A"),
-    "BJV": ("Bodrum", "A"),
-    # Stufe B – wichtige Heimatflughäfen
-    "SZF": ("Samsun", "B"),
-    "MLX": ("Malatya", "B"),
+    "COV": ("Adana-Mersin (Çukurova)", "A"),
+    # Stufe B – hohe Nachfrage
+    "DLM": ("Dalaman", "B"),
+    "BJV": ("Bodrum", "B"),
+    "TZX": ("Trabzon", "B"),
+    "DIY": ("Diyarbakır", "B"),
     "KYA": ("Konya", "B"),
-    "HTY": ("Hatay", "B"),
-    "ERZ": ("Erzurum", "B"),
-    "VAN": ("Van", "B"),
-    "GNY": ("Şanlıurfa", "B"),
-    "MQM": ("Mardin", "B"),
-    "EZS": ("Elazığ", "B"),
-    "KCM": ("Kahramanmaraş", "B"),
-    "VAS": ("Sivas", "B"),
-    "OGU": ("Ordu-Giresun", "B"),
-    "RZV": ("Rize-Artvin", "B"),
-    "DNZ": ("Denizli", "B"),
-    "GZP": ("Gazipaşa-Alanya", "B"),
-    # Stufe C – kleinere Ziele
-    "NAV": ("Kapadokya (Nevşehir)", "C"),
-    "EDO": ("Edremit", "C"),
-    "AOE": ("Eskişehir", "C"),
-    "ERC": ("Erzincan", "C"),
-    "BAL": ("Batman", "C"),
-    "ADF": ("Adıyaman", "C"),
-    "AJI": ("Ağrı", "C"),
-    "KSY": ("Kars", "C"),
-    "MSR": ("Muş", "C"),
-    "BGG": ("Bingöl", "C"),
-    "TJK": ("Tokat", "C"),
-    "ISE": ("Isparta", "C"),
-    "KCO": ("Kocaeli", "C"),
-    "BZI": ("Balıkesir", "C"),
+    "SZF": ("Samsun", "B"),
+    # Stufe C – mittlere Nachfrage
+    "MLX": ("Malatya", "C"),
+    "GZP": ("Gazipaşa-Alanya", "C"),
+    "HTY": ("Hatay", "C"),
+    "ERZ": ("Erzurum", "C"),
+    "VAN": ("Van", "C"),
+    "GNY": ("Şanlıurfa", "C"),
 }
 
 # Reisedaten: Jeden Tag wird eine andere Kombination geprüft, damit über

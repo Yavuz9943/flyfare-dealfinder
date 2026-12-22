@@ -47,11 +47,8 @@ def due_today(tier: str, day: dt.date) -> bool:
 
 def plan_searches(day: dt.date, limit: int | None = None) -> list[Search]:
     """Alle Suchen für heute, wichtige Ziele zuerst, mit rotierenden Reisedaten."""
-    order = {"A": 0, "B": 1, "C": 2}
-    dests = sorted(
-        (code for code, (_, tier) in config.DESTINATIONS.items() if due_today(tier, day)),
-        key=lambda c: (order[config.DESTINATIONS[c][1]], c),
-    )
+    # Reihenfolge = Nachfrage-Rangliste aus config.DESTINATIONS
+    dests = [code for code, (_, tier) in config.DESTINATIONS.items() if due_today(tier, day)]
     searches = []
     for i, code in enumerate(dests):
         # pro Ziel und Tag ein anderes Zeitfenster

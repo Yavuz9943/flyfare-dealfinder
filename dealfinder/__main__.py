@@ -168,7 +168,7 @@ def cmd_report() -> int:
 
 def cmd_budget() -> int:
     total = core.monthly_budget()
-    print(f"Alle 41 Ziele nach Stufenplan: ca. {total} Suchen in 30 Tagen.")
+    print(f"Alle {len(config.DESTINATIONS)} Ziele nach Stufenplan: ca. {total} Suchen in 30 Tagen.")
     print(f"Mit Grenze {config.MAX_SEARCHES_PER_RUN}/Lauf und 2 Läufen am Tag: ca. {config.MAX_SEARCHES_PER_RUN * 60} Suchen.")
     print(f"Kostenloser Scan: {len(config.DESTINATIONS) * config.SCAN_MONTHS_AHEAD} Abfragen pro Lauf (Travelpayouts).")
     return 0
