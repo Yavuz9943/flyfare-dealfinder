@@ -21,6 +21,11 @@ h2{font-size:20px;letter-spacing:-.01em;margin:36px 0 12px}
 .stat b{display:block;font-size:26px;letter-spacing:-.02em}
 .deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .deal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.t0{background:var(--deal);border-color:var(--deal);color:#fff}
+.tag.t1{background:var(--orange);border-color:var(--orange);color:#fff}
+.tag.hot{color:var(--good);border-color:var(--good)}
 .deal .route{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--blue)}
 .deal .price{font-size:28px;font-weight:800;letter-spacing:-.02em}
 .deal .price s{font-size:16px;font-weight:500;color:var(--muted);margin-left:6px}
@@ -41,33 +46,27 @@ a{color:var(--blue)}
 </head>
 <body>
 <div class="wrap">
-<header><svg width="150" height="52" viewBox="0 0 320 110" role="img" aria-label="flyfare"><circle cx="50" cy="55" r="38" fill="var(--blue)"/><path d="M20 74 Q44 30 80 36" fill="none" stroke="var(--on-blue)" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="36" r="7" fill="var(--orange)"/><text x="104" y="72" font-family="Inter, system-ui, sans-serif" font-size="50" font-weight="800" fill="var(--ink)" letter-spacing="-2.6">flyfare</text></svg><span class="muted small">Stand: 22.12.2026 23:16 UTC</span></header>
+<header><svg width="150" height="52" viewBox="0 0 320 110" role="img" aria-label="flyfare"><circle cx="50" cy="55" r="38" fill="var(--blue)"/><path d="M20 74 Q44 30 80 36" fill="none" stroke="var(--on-blue)" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="36" r="7" fill="var(--orange)"/><text x="104" y="72" font-family="Inter, system-ui, sans-serif" font-size="50" font-weight="800" fill="var(--ink)" letter-spacing="-2.6">flyfare</text></svg><span class="muted small">Stand: 22.12.2026 23:47 UTC</span></header>
 
 <h1>Deal-Übersicht ab Frankfurt</h1>
-<p class="muted">Nur für dich: Hier landen alle Flüge, die mindestens 25 % unter dem normalen Preis liegen. Prüfe jeden Deal kurz bei Google Flights, bevor du ihn verschickst.</p>
+<p class="muted">Nur für dich: Hier landen alle Flüge, die deutlich unter ihrem Normalpreis liegen. Der Normalpreis kommt aus Googles Preisverlauf für genau diese Reisedaten (vergangene Preise) und Googles Preisspanne – es zählt der niedrigere Wert. Verschickt werden nur Top-Deals und Fehlerpreise.</p>
+<p class="muted small">Regeln: Türkei: Guter Preis ab 20 %, Top-Deal ab 30 %, Fehlerpreis ab 55 % · Europa: Guter Preis ab 30 %, Top-Deal ab 45 %, Fehlerpreis ab 65 % · Fernreise: Guter Preis ab 40 %, Top-Deal ab 55 %, Fehlerpreis ab 75 %</p>
 <div class="stats">
-  <div class="stat"><b>1</b><span class="muted small">aktive Deals</span></div>
-  <div class="stat"><b>24</b><span class="muted small">gespeicherte Preise</span></div>
+  <div class="stat"><b>0</b><span class="muted small">Top-Deals &amp; Fehlerpreise</span></div>
+  <div class="stat"><b>0</b><span class="muted small">gute Preise</span></div>
+  <div class="stat"><b>28</b><span class="muted small">gespeicherte Preise</span></div>
   <div class="stat"><b>11 / 20</b><span class="muted small">Ziele schon geprüft</span></div>
 </div>
 <h2>Aktuelle Deals</h2>
-<div class="deals">
-<article class="deal">
-  <span class="badge">−27 %</span>
-  <span class="route">Frankfurt ⇄ Istanbul Sabiha Gökçen</span>
-  <span class="price">135 €<s>sonst ca. 185 €</s></span>
-  <span class="small">30.03.2027 – 13.04.2027 · AJet · Direktflug</span>
-  <span class="small muted">Für 4 Personen ca. 200 € gespart · Basis: Google-Preisspanne · gefunden 22.12.2026</span>
-  <a class="btn" href="https://www.google.com/travel/flights?hl=de&amp;gl=de&amp;curr=EUR&amp;tfs=CBwQAhoeEgoyMDI3LTAzLTMwagcIARIDRlJBcgcIARIDU0FXGh4SCjIwMjctMDQtMTNqBwgBEgNTQVdyBwgBEgNGUkFAAUgBcAGYAQE&amp;tfu=EgIIAQ" target="_blank" rel="noopener">Bei Google Flights prüfen</a>
-</article></div>
+<div class="deals"><div class="empty">Noch keine Deals gefunden. Sobald ein Flug deutlich unter seinem Normalpreis liegt, erscheint er hier.</div></div>
 <h2>Vorab-Treffer aus dem Scan</h2>
 <p class="muted small">Kostenloser Scan über alle Ziele und Monate. Diese Preise sind zwischengespeichert und noch nicht live geprüft – die besten werden automatisch nachgeprüft und landen oben, wenn sie stimmen.</p>
-<div class="tbl"><table><thead><tr><th>Ziel</th><th>Reisedaten</th><th>Preis</th><th>Üblich</th><th>Günstiger</th><th>Airline</th><th></th></tr></thead><tbody><tr><td>Gaziantep (GZT)</td><td>01.02.2027 – 07.02.2027</td><td class="num">196 €</td><td class="num">270 €</td><td class="low">−27 %</td><td>XQ</td><td><a href="https://www.google.com/travel/flights?q=Flights+from+FRA+to+GZT+on+2027-02-01+through+2027-02-07&amp;hl=de&amp;curr=EUR" target="_blank" rel="noopener">prüfen</a></td></tr></tbody></table></div>
+<div class="empty">Keine Vorab-Treffer im letzten Scan.</div>
 <h2>Letzter Preis je Ziel</h2>
 <div class="tbl"><table><thead><tr><th>Ziel</th><th>Reisedaten</th><th>Preis</th><th>Normal laut Google</th><th>Einschätzung</th><th>Airline</th><th>Geprüft</th></tr></thead><tbody><tr><td>Antalya (AYT)</td><td>16.02.2027 – 23.02.2027</td><td class="num">173 €</td><td class="num">120–180 €</td><td>normal</td><td>SunExpress</td><td>22.12.2026</td></tr>
 <tr><td>Istanbul Airport (IST)</td><td>02.03.2027 – 16.03.2027</td><td class="num">179 €</td><td class="num">160–275 €</td><td>normal</td><td>Air Serbia</td><td>22.12.2026</td></tr>
 <tr><td>Istanbul Sabiha Gökçen (SAW)</td><td>30.03.2027 – 13.04.2027</td><td class="num">135 €</td><td class="num">100–270 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr>
-<tr><td>Izmir (ADB)</td><td>16.02.2027 – 23.02.2027</td><td class="num">171 €</td><td class="num">125–175 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr>
+<tr><td>Izmir (ADB)</td><td>27.04.2027 – 18.05.2027</td><td class="num">190 €</td><td class="num">140–215 €</td><td>normal</td><td>SunExpress</td><td>22.12.2026</td></tr>
 <tr><td>Kayseri (ASR)</td><td>02.03.2027 – 16.03.2027</td><td class="num">204 €</td><td class="num">165–340 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
 <tr><td>Gaziantep (GZT)</td><td>01.02.2027 – 07.02.2027</td><td class="num">216 €</td><td class="num">160–220 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
 <tr><td>Adana-Mersin (Çukurova) (COV)</td><td>08.06.2027 – 29.06.2027</td><td class="num">225 €</td><td class="num">215–370 €</td><td>normal</td><td>Pegasus</td><td>22.12.2026</td></tr>
@@ -75,6 +74,13 @@ a{color:var(--blue)}
 <tr><td>Bodrum (BJV)</td><td>27.04.2027 – 18.05.2027</td><td class="num">211 €</td><td class="num">145–245 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr>
 <tr><td>Diyarbakır (DIY)</td><td>12.01.2027 – 16.01.2027</td><td class="num">279 €</td><td class="num">–</td><td>–</td><td>Pegasus</td><td>22.12.2026</td></tr>
 <tr><td>Sivas (VAS)</td><td>12.01.2027 – 16.01.2027</td><td class="num">245 €</td><td class="num">190–255 €</td><td>normal</td><td>AJet</td><td>22.12.2026</td></tr></tbody></table></div>
+<h2>Saison je Ziel</h2>
+<p class="muted small">Berechnet aus den Preisen der nächsten 12 Monate: welche Reisemonate pro Ziel deutlich teurer oder günstiger sind als üblich.</p>
+<div class="tbl"><table><thead><tr><th>Ziel</th><th>Hochsaison (teurer)</th><th>Nebensaison (günstiger)</th></tr></thead><tbody><tr><td>Antalya (AYT)</td><td>Aug</td><td>Jan, Feb, Mär</td></tr>
+<tr><td>Istanbul Airport (IST)</td><td>Okt, Nov</td><td>Jan, Feb, Mär, Apr, Jun</td></tr>
+<tr><td>Istanbul Sabiha Gökçen (SAW)</td><td>Jul, Aug, Okt</td><td>Jan, Feb, Mär, Apr, Jun</td></tr>
+<tr><td>Ankara (ESB)</td><td>Nov, Dez</td><td>Jan, Mär, Aug</td></tr>
+<tr><td>Gazipaşa-Alanya (GZP)</td><td>Jul, Aug, Okt, Nov, Dez</td><td>Jan, Feb, Mär, Mai, Jun</td></tr></tbody></table></div>
 </div>
 </body>
 </html>
