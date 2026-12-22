@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "checked_at": "2026-12-22T23:16:59+00:00",
+  "dest": "GZT",
+  "month": "2027-02",
+  "price": 196,
+  "outbound": "2027-02-01",
+  "inbound": "2027-02-07",
+  "airline": "XQ",
+  "transfers": 1,
+  "usual": 270,
+  "scan_discount": 0.273,
+  "dest_name": "Gaziantep"
+ }
+]
