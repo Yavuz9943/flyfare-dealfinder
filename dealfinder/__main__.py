@@ -6,8 +6,9 @@ Befehle:
   python -m dealfinder budget   zeigt, wie viele Suchen pro Monat nötig wären
   python -m dealfinder demo     Übersicht mit Beispieldaten (ohne API-Schlüssel)
 
-Der SerpApi-Schlüssel kommt aus der Umgebungsvariable SERPAPI_KEY –
-niemals in den Code schreiben.
+Schlüssel kommen aus Umgebungsvariablen – niemals in den Code schreiben:
+  SERPAPI_KEY           Live-Preise mit Googles Preisspanne (Nachprüfung)
+  TRAVELPAYOUTS_TOKEN   kostenloser Vorfilter über alle Ziele und Monate
 """
 from __future__ import annotations
 
@@ -20,12 +21,14 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from . import config, core, report
+from . import config, core, report, scanner
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HISTORY = DATA / "history.jsonl"
 DEALS = DATA / "deals.json"
+SCAN = DATA / "scan.jsonl"
+CANDIDATES = DATA / "candidates.json"
 OUT = ROOT / "docs" / "index.html"
 
 
@@ -49,6 +52,21 @@ def load_deals() -> list[dict]:
 def save_deals(deals: list[dict]) -> None:
     DATA.mkdir(exist_ok=True)
     DEALS.write_text(json.dumps(deals, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    DATA.mkdir(exist_ok=True)
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+
+
+def load_candidates() -> list[dict]:
+    return json.loads(CANDIDATES.read_text(encoding="utf-8")) if CANDIDATES.exists() else []
 
 
 def fetch(search: core.Search, key: str) -> dict:
@@ -85,44 +103,65 @@ def keep_active(deals: list[dict], today: dt.date) -> list[dict]:
 
 def cmd_run() -> int:
     key = os.environ.get("SERPAPI_KEY")
-    if not key:
-        print("Fehler: SERPAPI_KEY ist nicht gesetzt.")
+    token = os.environ.get("TRAVELPAYOUTS_TOKEN")
+    if not key and not token:
+        print("Fehler: weder SERPAPI_KEY noch TRAVELPAYOUTS_TOKEN ist gesetzt.")
         return 1
     limit = int(os.environ.get("MAX_SEARCHES", config.MAX_SEARCHES_PER_RUN))
     today = dt.date.today()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+    # 1. Kostenloser Scan über alle Ziele und Monate
+    cands = []
+    if token:
+        scan_hist = scanner.trim(load_jsonl(SCAN), today)
+        rows, scan_errors = scanner.scan(token, today, now)
+        cands = scanner.candidates(rows, scan_hist)
+        write_jsonl(SCAN, scan_hist + rows)
+        CANDIDATES.write_text(json.dumps(cands[:30], ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Scan: {len(rows)} Monatsbestpreise, {len(cands)} Kandidaten, {scan_errors} Fehler.")
+
+    # 2. Live-Prüfung mit SerpApi: erst die Kandidaten, dann die normale Runde
     history = load_history()
-    searches = core.plan_searches(today, limit)
-    print(f"{len(searches)} Suchen heute (Grenze {limit}).")
     new_rows, new_deals, errors = [], [], 0
-    for s in searches:
-        try:
-            data = fetch(s, key)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
-            errors += 1
-            print(f"  {s.dest}: Fehler – {e}")
-            continue
-        if data.get("error"):
-            errors += 1
-            print(f"  {s.dest}: SerpApi meldet – {data['error']}")
-            continue
-        row = core.parse_response(data, s, now).to_dict()
-        new_rows.append(row)
-        deal = core.evaluate(row, history + new_rows)
-        mark = f"DEAL −{deal['discount']:.0%}" if deal else ""
-        print(f"  {s.dest} {s.outbound}–{s.inbound}: {row['price']} € {mark}")
-        if deal:
-            new_deals.append(deal)
-    append_history(new_rows)
+    if key:
+        seen, searches = set(), []
+        for s in [core.Search(c["dest"], c["outbound"], c["inbound"]) for c in cands] + core.plan_searches(today):
+            k = (s.dest, s.outbound, s.inbound)
+            if k not in seen:
+                seen.add(k)
+                searches.append(s)
+        searches = searches[:limit]
+        print(f"{len(searches)} Live-Prüfungen (Grenze {limit}).")
+        for s in searches:
+            try:
+                data = fetch(s, key)
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+                errors += 1
+                print(f"  {s.dest}: Fehler – {e}")
+                continue
+            if data.get("error"):
+                errors += 1
+                print(f"  {s.dest}: SerpApi meldet – {data['error']}")
+                continue
+            row = core.parse_response(data, s, now).to_dict()
+            new_rows.append(row)
+            deal = core.evaluate(row, history + new_rows)
+            mark = f"DEAL −{deal['discount']:.0%}" if deal else ""
+            print(f"  {s.dest} {s.outbound}–{s.inbound}: {row['price']} € {mark}")
+            if deal:
+                new_deals.append(deal)
+        append_history(new_rows)
+
     save_deals(keep_active(load_deals() + new_deals, today))
-    report.build(OUT, load_deals(), load_history(), now, demo=False)
-    print(f"Fertig: {len(new_rows)} Preise, {len(new_deals)} neue Deals, {errors} Fehler.")
-    return 0 if new_rows or not searches else 1
+    report.build(OUT, load_deals(), load_history(), now, demo=False, candidates=load_candidates())
+    print(f"Fertig: {len(new_rows)} Live-Preise, {len(new_deals)} neue Deals, {errors} Fehler.")
+    return 0
 
 
 def cmd_report() -> int:
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    report.build(OUT, load_deals(), load_history(), now, demo=False)
+    report.build(OUT, load_deals(), load_history(), now, demo=False, candidates=load_candidates())
     print(f"Übersicht gebaut: {OUT}")
     return 0
 
@@ -130,16 +169,17 @@ def cmd_report() -> int:
 def cmd_budget() -> int:
     total = core.monthly_budget()
     print(f"Alle 41 Ziele nach Stufenplan: ca. {total} Suchen in 30 Tagen.")
-    print(f"Mit Grenze {config.MAX_SEARCHES_PER_RUN}/Tag: ca. {config.MAX_SEARCHES_PER_RUN * 30} Suchen.")
+    print(f"Mit Grenze {config.MAX_SEARCHES_PER_RUN}/Lauf und 2 Läufen am Tag: ca. {config.MAX_SEARCHES_PER_RUN * 60} Suchen.")
+    print(f"Kostenloser Scan: {len(config.DESTINATIONS) * config.SCAN_MONTHS_AHEAD} Abfragen pro Lauf (Travelpayouts).")
     return 0
 
 
 def cmd_demo() -> int:
     from . import demo
-    deals, history = demo.sample()
+    deals, history, cands = demo.sample()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     out = ROOT / "docs" / "demo.html"
-    report.build(out, deals, history, now, demo=True)
+    report.build(out, deals, history, now, demo=True, candidates=cands)
     print(f"Demo-Übersicht gebaut: {out}")
     return 0
 

@@ -81,10 +81,19 @@ MIN_HISTORY_POINTS = 5
 # Für die Familienrechnung
 FAMILY_SIZE = 4
 
-# Sicherheitsgrenze: höchstens so viele Suchen pro Lauf.
-# Kostenloser SerpApi-Plan = 250 Suchen/Monat -> 8 pro Tag.
-# Bezahlter Plan (5.000/Monat) -> z. B. 150.
-MAX_SEARCHES_PER_RUN = 8
+# Sicherheitsgrenze: höchstens so viele SerpApi-Suchen pro Lauf.
+# Kostenloser Plan = 250 Suchen/Monat, 2 Läufe am Tag -> 4 pro Lauf.
+# Bezahlter Plan (5.000/Monat) -> z. B. 80.
+MAX_SEARCHES_PER_RUN = 4
+
+# Vorfilter über Travelpayouts (kostenlos): so viele Monate im Voraus scannen
+SCAN_MONTHS_AHEAD = 6
+# Ab so viel unter dem üblichen Preis der Strecke gilt ein Scan-Treffer als
+# Kandidat, der mit SerpApi nachgeprüft wird
+SCAN_MIN_DISCOUNT = 0.25
+# Scan-Verlauf so viele Tage aufheben
+SCAN_KEEP_DAYS = 60
+TRAVELPAYOUTS_URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 
 SERPAPI_URL = "https://serpapi.com/search.json"
 CURRENCY = "EUR"

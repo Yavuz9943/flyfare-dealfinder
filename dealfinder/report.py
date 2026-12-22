@@ -60,13 +60,31 @@ def latest_rows(history: list[dict]) -> str:
     return "\n".join(rows)
 
 
-def build(out: Path, deals: list[dict], history: list[dict], now: str, demo: bool) -> None:
+def candidate_rows(cands: list[dict]) -> str:
+    rows = []
+    for c in cands:
+        link = fallback_link({"origin": config.ORIGIN, **c})
+        rows.append(
+            f"<tr><td>{e(c['dest_name'])} ({e(c['dest'])})</td><td>{de_date(c['outbound'])} – {de_date(c['inbound'])}</td>"
+            f"<td class=\"num\">{round(c['price'])} €</td><td class=\"num\">{e(c['usual'])} €</td>"
+            f"<td class=\"low\">−{round(c['scan_discount'] * 100)} %</td><td>{e(c.get('airline') or '–')}</td>"
+            f"<td><a href=\"{e(link)}\" target=\"_blank\" rel=\"noopener\">prüfen</a></td></tr>"
+        )
+    return "\n".join(rows)
+
+
+def build(out: Path, deals: list[dict], history: list[dict], now: str, demo: bool,
+          candidates: list[dict] | None = None) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     dests_seen = len({h["dest"] for h in history})
     banner = '<p class="demo">Beispieldaten – nur zur Vorschau. Diese Preise sind erfunden.</p>' if demo else ""
     deals_html = "".join(deal_card(d) for d in deals) or (
         '<div class="empty">Noch keine Deals gefunden. Sobald ein Flug mindestens '
         f'{round(config.MIN_DISCOUNT * 100)} % unter dem Normalpreis liegt, erscheint er hier.</div>')
+    cand = candidate_rows(candidates or [])
+    cand_html = (f'<div class="tbl"><table><thead><tr><th>Ziel</th><th>Reisedaten</th><th>Preis</th><th>Üblich</th>'
+                 f'<th>Günstiger</th><th>Airline</th><th></th></tr></thead><tbody>{cand}</tbody></table></div>'
+                 ) if cand else '<div class="empty">Keine Vorab-Treffer im letzten Scan.</div>'
     table = latest_rows(history)
     table_html = (f'<div class="tbl"><table><thead><tr><th>Ziel</th><th>Reisedaten</th><th>Preis</th>'
                   f'<th>Normal laut Google</th><th>Einschätzung</th><th>Airline</th><th>Geprüft</th></tr></thead>'
@@ -93,6 +111,9 @@ def build(out: Path, deals: list[dict], history: list[dict], now: str, demo: boo
 </div>
 <h2>Aktuelle Deals</h2>
 <div class="deals">{deals_html}</div>
+<h2>Vorab-Treffer aus dem Scan</h2>
+<p class="muted small">Kostenloser Scan über alle Ziele und Monate. Diese Preise sind zwischengespeichert und noch nicht live geprüft – die besten werden automatisch nachgeprüft und landen oben, wenn sie stimmen.</p>
+{cand_html}
 <h2>Letzter Preis je Ziel</h2>
 {table_html}
 </div>

@@ -36,4 +36,10 @@ def sample():
         history.append(core.parse_response(data, s, now).to_dict())
     deals = [d for d in (core.evaluate(h, history) for h in history) if d]
     deals.sort(key=lambda d: -d["discount"])
-    return deals, history
+    cands = [
+        {"dest": "TZX", "dest_name": "Trabzon", "outbound": "2027-05-04", "inbound": "2027-05-18",
+         "price": 139, "usual": 230, "scan_discount": 0.396, "airline": "PC"},
+        {"dest": "VAN", "dest_name": "Van", "outbound": "2027-03-09", "inbound": "2027-03-23",
+         "price": 168, "usual": 245, "scan_discount": 0.314, "airline": "XQ"},
+    ]
+    return deals, history, cands
