@@ -159,7 +159,7 @@
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "IST", "month": "2027-08", "price": 142, "outbound": "2027-08-24", "inbound": "2027-09-04", "airline": "JU", "transfers": 1}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "IST", "month": "2027-09", "price": 146, "outbound": "2027-09-02", "inbound": "2027-09-17", "airline": "TK", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "IST", "month": "2027-10", "price": 173, "outbound": "2027-10-06", "inbound": "2027-10-09", "airline": "RO", "transfers": 1}
-{"checked_at": "2026-12-24T05:59:49+00:00", "dest": "IST", "month": "2027-11", "price": 194, "outbound": "2027-11-01", "inbound": "2027-11-04", "airline": "LO", "transfers": 1}
+{"checked_at": "2026-12-24T16:54:29+00:00", "dest": "IST", "month": "2027-11", "price": 184, "outbound": "2027-11-05", "inbound": "2027-11-12", "airline": "RO", "transfers": 1}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2026-12", "price": 154, "outbound": "2026-12-30", "inbound": "2027-02-01", "airline": "VF", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-01", "price": 108, "outbound": "2027-01-12", "inbound": "2027-01-19", "airline": "PC", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-02", "price": 113, "outbound": "2027-02-01", "inbound": "2027-02-07", "airline": "PC", "transfers": 0}
@@ -167,8 +167,8 @@
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-04", "price": 120, "outbound": "2027-04-01", "inbound": "2027-04-30", "airline": "VF", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-05", "price": 147, "outbound": "2027-05-01", "inbound": "2027-05-04", "airline": "PC", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-06", "price": 132, "outbound": "2027-06-02", "inbound": "2027-06-05", "airline": "VF", "transfers": 0}
-{"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-07", "price": 240, "outbound": "2027-07-03", "inbound": "2027-07-07", "airline": "FR", "transfers": 1}
-{"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-08", "price": 197, "outbound": "2027-08-24", "inbound": "2027-09-04", "airline": "VF", "transfers": 0}
+{"checked_at": "2026-12-24T16:54:29+00:00", "dest": "SAW", "month": "2027-07", "price": 219, "outbound": "2027-07-03", "inbound": "2027-07-05", "airline": "FR", "transfers": 1}
+{"checked_at": "2026-12-24T16:54:29+00:00", "dest": "SAW", "month": "2027-08", "price": 195, "outbound": "2027-08-24", "inbound": "2027-09-04", "airline": "VF", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-09", "price": 148, "outbound": "2027-09-23", "inbound": "2027-10-07", "airline": "VF", "transfers": 0}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "SAW", "month": "2027-10", "price": 234, "outbound": "2027-10-06", "inbound": "2027-10-09", "airline": "W4", "transfers": 1}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "ADB", "month": "2026-12", "price": 314, "outbound": "2026-12-29", "inbound": "2027-01-02", "airline": "XQ", "transfers": 0}
@@ -206,3 +206,5 @@
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "GZP", "month": "2027-09", "price": 293, "outbound": "2027-09-01", "inbound": "2027-09-04", "airline": "PC", "transfers": 1}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "GZP", "month": "2027-10", "price": 348, "outbound": "2027-10-29", "inbound": "2027-11-01", "airline": "TK", "transfers": 1}
 {"checked_at": "2026-12-24T05:59:49+00:00", "dest": "GZP", "month": "2027-11", "price": 344, "outbound": "2027-11-01", "inbound": "2027-11-04", "airline": "TK", "transfers": 1}
+{"checked_at": "2026-12-24T16:54:29+00:00", "dest": "SAW", "month": "2027-11", "price": 1930, "outbound": "2027-11-05", "inbound": "2027-11-12", "airline": "DE", "transfers": 2}
+{"checked_at": "2026-12-24T16:54:29+00:00", "dest": "COV", "month": "2026-12", "price": 423, "outbound": "2026-12-27", "inbound": "2026-12-30", "airline": "XQ", "transfers": 1}
