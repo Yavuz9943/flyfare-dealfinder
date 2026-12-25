@@ -210,7 +210,7 @@
 {"checked_at": "2026-12-24T16:54:29+00:00", "dest": "COV", "month": "2026-12", "price": 423, "outbound": "2026-12-27", "inbound": "2026-12-30", "airline": "XQ", "transfers": 1}
 {"checked_at": "2026-12-25T06:03:17+00:00", "dest": "AYT", "month": "2026-12", "price": 196, "outbound": "2026-12-31", "inbound": "2027-01-20", "airline": "PC", "transfers": 0}
 {"checked_at": "2026-12-25T06:03:17+00:00", "dest": "AYT", "month": "2027-01", "price": 164, "outbound": "2027-01-20", "inbound": "2027-02-02", "airline": "XQ", "transfers": 0}
-{"checked_at": "2026-12-25T06:03:17+00:00", "dest": "AYT", "month": "2027-02", "price": 188, "outbound": "2027-02-03", "inbound": "2027-02-17", "airline": "PC", "transfers": 0}
+{"checked_at": "2026-12-25T16:50:04+00:00", "dest": "AYT", "month": "2027-02", "price": 151, "outbound": "2027-02-20", "inbound": "2027-02-28", "airline": "FR", "transfers": 1}
 {"checked_at": "2026-12-25T06:03:17+00:00", "dest": "AYT", "month": "2027-03", "price": 194, "outbound": "2027-03-02", "inbound": "2027-03-17", "airline": "VF", "transfers": 1}
 {"checked_at": "2026-12-25T06:03:17+00:00", "dest": "AYT", "month": "2027-04", "price": 185, "outbound": "2027-04-06", "inbound": "2027-04-21", "airline": "XQ", "transfers": 0}
 {"checked_at": "2026-12-25T06:03:17+00:00", "dest": "AYT", "month": "2027-05", "price": 215, "outbound": "2027-05-04", "inbound": "2027-05-19", "airline": "XQ", "transfers": 1}
