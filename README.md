@@ -1,14 +1,15 @@
 # Flyfare Deal-Finder
 
-Prüft jeden Tag automatisch Flugpreise ab Frankfurt zu 20 türkischen Zielen (nach Nachfrage sortiert)
+Prüft jeden Tag automatisch Flugpreise ab Frankfurt zu 28 Zielen – Türkei, Europa und Fernreisen
 und zeigt alle Flüge, die deutlich unter ihrem normalen Preis liegen (Grenzen je Region).
 
 ## So funktioniert es
 
 1. Zweimal am Tag startet GitHub das Programm (kostenlos, dein Computer muss nicht an sein).
-2. **Kostenloser Scan** über Travelpayouts: alle 20 Ziele, jeweils die nächsten 12 Monate.
+2. **Kostenloser Scan** über Travelpayouts: alle Ziele, jeweils die nächsten 12 Monate.
    Daraus wird auch die Saison je Ziel berechnet (welche Monate teuer/günstig sind).
-   Liegt ein Preis deutlich unter früheren Scans desselben Reisemonats, wird er Kandidat.
+   Kandidat wird ein Preis, der deutlich unter früheren Scans desselben Reisemonats liegt
+   oder deutlich billiger ist als die anderen Tage im selben Monat.
 3. **Live-Prüfung** über SerpApi (Google Flights): zuerst die Kandidaten, dann die normale
    Runde. Google liefert den Preisverlauf (vergangene Preise für genau diese Daten) und die
    normale Preisspanne. Der niedrigere Wert gilt als Normalpreis. Je nach Region ist der Flug
@@ -39,8 +40,9 @@ und zeigt alle Flüge, die deutlich unter ihrem normalen Preis liegen (Grenzen j
 
 ## Wie viele Suchen?
 
-- Der Scan über Travelpayouts ist kostenlos: 240 Abfragen pro Lauf.
-- SerpApi kostenlos: 250 Suchen im Monat → 4 Live-Prüfungen pro Lauf, 2 Läufe am Tag.
+- Der Scan über Travelpayouts ist kostenlos: 336 Abfragen pro Lauf.
+- SerpApi kostenlos: 250 Suchen im Monat → 4 Live-Prüfungen pro Lauf, 2 Läufe am Tag
+  (Morgen- und Abendlauf prüfen verschiedene Ziele und Reisedaten).
 - Mit bezahltem SerpApi-Plan unter Settings → Secrets and variables → Actions → Variables
   eine Variable `MAX_SEARCHES` mit z. B. `80` anlegen.
 
