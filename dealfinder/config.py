@@ -95,6 +95,11 @@ MAX_STOPS_TOP = 1
 SEASON_HIGH = 1.15   # ab 15 % teurer als üblich = Hochsaison
 SEASON_LOW = 0.90    # ab 10 % günstiger = Nebensaison
 
+# Preiswächter (Kundenreisen aus data/watches.json)
+WATCH_BOOK_DAYS = 21   # so kurz vor Abflug immer "Jetzt buchen"
+WATCH_WAIT_DAYS = 60   # bei hohem Preis "Noch warten", wenn mehr als so viele Tage Zeit sind
+WATCH_DROP = 0.05      # Preisrutsch ab 5 % gegenüber der letzten Prüfung -> erneut melden
+
 # Für die Familienrechnung
 FAMILY_SIZE = 4
 
