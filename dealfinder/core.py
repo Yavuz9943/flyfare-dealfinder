@@ -49,21 +49,20 @@ def due_today(tier: str, day: dt.date) -> bool:
     return False
 
 
-def plan_searches(day: dt.date, limit: int | None = None) -> list[Search]:
-    """Alle Suchen für heute, wichtige Ziele zuerst, mit rotierenden Reisedaten."""
-    # Reihenfolge = Nachfrage-Rangliste aus config.DESTINATIONS
+def plan_searches(day: dt.date, limit: int | None = None, run: int = 0) -> list[Search]:
+    """Suchen für heute. run = 0 (Morgenlauf) oder 1 (Abendlauf).
+    Jeder Lauf bekommt andere Reisedaten und – bei knappem Budget – andere Ziele,
+    damit über die Tage alle Ziele drankommen."""
+    slot = day.toordinal() * 2 + run          # zählt jeden Lauf einzeln hoch
     dests = [code for code, (_, tier) in config.DESTINATIONS.items() if due_today(tier, day)]
     searches = []
     for i, code in enumerate(dests):
-        # pro Ziel und Tag ein anderes Zeitfenster
-        weeks, length = config.DATE_WINDOWS[(day.toordinal() + i) % len(config.DATE_WINDOWS)]
+        weeks, length = config.DATE_WINDOWS[(slot + i) % len(config.DATE_WINDOWS)]
         out = day + dt.timedelta(weeks=weeks)
         searches.append(Search(code, out.isoformat(), (out + dt.timedelta(days=length)).isoformat()))
-    if limit is not None:
-        # bei knappem Budget täglich andere Ziele zuerst, damit alle drankommen
-        if len(searches) > limit:
-            start = (day.toordinal() * limit) % len(searches)
-            searches = (searches[start:] + searches[:start])[:limit]
+    if limit is not None and len(searches) > limit:
+        start = (slot * limit) % len(searches)
+        searches = (searches[start:] + searches[:start])[:limit]
     return searches
 
 
