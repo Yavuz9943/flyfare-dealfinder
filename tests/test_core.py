@@ -63,13 +63,12 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(core.tier(0.22, "AYT", 0, "typical"), "Guter Preis")
         self.assertEqual(core.tier(0.35, "AYT", 0, "low"), "Top-Deal")
         self.assertEqual(core.tier(0.35, "AYT", 2, "low"), "Guter Preis")  # zu viele Umstiege
-        self.assertIsNone(core.tier(0.15, "AYT", 0, "low"))
-        config.REGION_OF["BKK"] = "Fernreise"
-        try:
-            self.assertIsNone(core.tier(0.35, "BKK", 0, "low"))
-            self.assertEqual(core.tier(0.6, "BKK", 1, "low"), "Top-Deal")
-        finally:
-            del config.REGION_OF["BKK"]
+        self.assertEqual(core.tier(0.15, "AYT", 0, "low"), "Guter Preis")  # Google sagt "niedrig"
+        self.assertIsNone(core.tier(0.15, "AYT", 0, "typical"))
+        self.assertIsNone(core.tier(0.12, "AYT", 0, "low"))
+        self.assertEqual(config.region("BKK"), "Fernreise")
+        self.assertIsNone(core.tier(0.35, "BKK", 0, "typical"))
+        self.assertEqual(core.tier(0.6, "BKK", 1, "low"), "Top-Deal")
 
     def test_history_fallback(self):
         data = {"best_flights": [{"price": 100, "flights": [{"airline": "X"}]}]}
@@ -95,6 +94,21 @@ class CoreTests(unittest.TestCase):
     def test_demand_order(self):
         first = core.plan_searches(dt.date(2026, 12, 21))[0]
         self.assertEqual(first.dest, next(iter(config.DESTINATIONS)))
+
+    def test_two_runs_differ(self):
+        day = dt.date(2026, 12, 26)
+        morning = core.plan_searches(day, 4, 0)
+        evening = core.plan_searches(day, 4, 1)
+        self.assertNotEqual([(s.dest, s.outbound) for s in morning], [(s.dest, s.outbound) for s in evening])
+
+    def test_all_destinations_covered_within_a_week(self):
+        seen = set()
+        start = dt.date(2027, 1, 4)
+        for d in range(7):
+            for run in (0, 1):
+                seen |= {s.dest for s in core.plan_searches(start + dt.timedelta(d), 4, run)}
+        a_and_b = {c for c, (_, t) in config.DESTINATIONS.items() if t in "AB"}
+        self.assertTrue(a_and_b <= seen, a_and_b - seen)
 
     def test_limit_rotates_over_days(self):
         seen = set()
