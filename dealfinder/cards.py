@@ -91,3 +91,21 @@ def season_rows(prof: dict) -> str:
         high, low = season.summary(code, prof)
         rows.append(f"<tr><td>{e(name)} ({e(code)})</td><td>{e(high)}</td><td>{e(low)}</td></tr>")
     return "\n".join(rows)
+
+
+def watch_card(w: dict) -> str:
+    """Karte je Kundenreise mit Empfehlung und fertiger WhatsApp-Nachricht."""
+    cls = {"Jetzt buchen": "t0", "Noch warten": "", "Beobachten": "t2"}.get(w.get("rec"), "")
+    persons = w.get("persons", 1)
+    price = f"{round(w['price'])} € p. P." if w.get("price") else "kein Preis"
+    total = f" · {round(w['price'] * persons)} € gesamt" if w.get("price") and persons > 1 else ""
+    alert = '<span class="tag hot">jetzt melden</span>' if w.get("alert") else ""
+    return f"""
+<article class="deal">
+  <div class="tags"><span class="tag {cls}">{e(w.get('rec'))}</span>{alert}<span class="tag">{e(w['watch_id'])}</span></div>
+  <span class="route">{e(config.ORIGIN_NAME if w.get('origin') == config.ORIGIN else w.get('origin'))} ⇄ {e(w['dest_name'])}</span>
+  <span class="price">{price}<s>{('üblich ca. ' + str(w['usual']) + ' €') if w.get('usual') else ''}</s></span>
+  <span class="small">{de_date(w['outbound'])} – {de_date(w['inbound'])} · {persons} Pers.{total}</span>
+  <span class="small muted">{e(w.get('reason'))} · geprüft {de_date(w['checked_at'])}</span>
+  <textarea class="msg" readonly rows="6">{e(w.get('message'))}</textarea>
+</article>"""
