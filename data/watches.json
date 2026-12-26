@@ -1,0 +1,13 @@
+[
+ {
+  "id": "TEST1",
+  "origin": "FRA",
+  "dest": "AYT",
+  "dest_name": "Antalya",
+  "outbound": "2027-07-15",
+  "inbound": "2027-08-05",
+  "persons": 4,
+  "max_price": null,
+  "active": true
+ }
+]
