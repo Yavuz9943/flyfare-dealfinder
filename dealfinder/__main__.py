@@ -67,8 +67,12 @@ def cmd_run() -> int:
     history = load_history()
     new_rows, new_deals, errors = [], [], 0
     if key:
+        run = 0 if dt.datetime.now(dt.timezone.utc).hour < 12 else 1   # Morgen- oder Abendlauf
+        # Hälfte des Budgets für Scan-Kandidaten, Rest für die Rotation über alle Ziele
+        picks = [core.Search(c["dest"], c["outbound"], c["inbound"]) for c in cands][:max(1, limit // 2)]
+        picks += core.plan_searches(today, limit, run)
         seen, searches = set(), []
-        for s in [core.Search(c["dest"], c["outbound"], c["inbound"]) for c in cands] + core.plan_searches(today):
+        for s in picks:
             k = (s.dest, s.outbound, s.inbound)
             if k not in seen:
                 seen.add(k)
