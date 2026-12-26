@@ -29,6 +29,8 @@ h2{font-size:20px;letter-spacing:-.01em;margin:36px 0 12px}
 .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .tag.t0{background:var(--deal);border-color:var(--deal);color:#fff}
 .tag.t1{background:var(--orange);border-color:var(--orange);color:#fff}
+.tag.t2{background:var(--blue);border-color:var(--blue);color:#fff}
+.msg{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
 .tag.hot{color:var(--good);border-color:var(--good)}
 .deal .route{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--blue)}
 .deal .price{font-size:28px;font-weight:800;letter-spacing:-.02em}
