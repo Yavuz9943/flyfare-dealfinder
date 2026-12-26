@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import config
-from .cards import candidate_rows, de_date, deal_card, e, latest_rows, season_rows
+from .cards import candidate_rows, de_date, deal_card, e, latest_rows, season_rows, watch_card
 from .style import CSS, LOGO
 
 
@@ -15,13 +15,16 @@ def rules_text() -> str:
 
 
 def build(out: Path, deals: list[dict], history: list[dict], now: str, demo: bool,
-          candidates: list[dict] | None = None, season_prof: dict | None = None) -> None:
+          candidates: list[dict] | None = None, season_prof: dict | None = None,
+          watches: list[dict] | None = None) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     dests_seen = len({h["dest"] for h in history})
     banner = '<p class="demo">Beispieldaten – nur zur Vorschau. Diese Preise sind erfunden.</p>' if demo else ""
     deals_html = "".join(deal_card(d) for d in deals) or (
         '<div class="empty">Noch keine Deals gefunden. Sobald ein Flug deutlich unter seinem '
         'Normalpreis liegt, erscheint er hier.</div>')
+    watch_html = "".join(watch_card(w) for w in (watches or [])) or (
+        '<div class="empty">Noch keine Kundenreisen. Neue Reisen trägst du in data/watches.json ein.</div>')
     top = sum(1 for d in deals if d.get("tier") in ("Top-Deal", "Fehlerpreis"))
     srows = season_rows(season_prof or {})
     season_html = (f'<div class="tbl"><table><thead><tr><th>Ziel</th><th>Hochsaison (teurer)</th>'
@@ -57,6 +60,9 @@ def build(out: Path, deals: list[dict], history: list[dict], now: str, demo: boo
   <div class="stat"><b>{len(history)}</b><span class="muted small">gespeicherte Preise</span></div>
   <div class="stat"><b>{dests_seen} / {len(config.DESTINATIONS)}</b><span class="muted small">Ziele schon geprüft</span></div>
 </div>
+<h2>Preiswächter – Kundenreisen</h2>
+<p class="muted small">Jede Reise wird mindestens einmal am Tag geprüft. Bei „jetzt melden“ die Nachricht kopieren und dem Kunden per WhatsApp schicken.</p>
+<div class="deals">{watch_html}</div>
 <h2>Aktuelle Deals</h2>
 <div class="deals">{deals_html}</div>
 <h2>Vorab-Treffer aus dem Scan</h2>
