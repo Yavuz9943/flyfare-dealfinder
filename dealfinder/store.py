@@ -14,6 +14,8 @@ HISTORY = DATA / "history.jsonl"
 DEALS = DATA / "deals.json"
 SCAN = DATA / "scan.jsonl"
 CANDIDATES = DATA / "candidates.json"
+WATCHES = DATA / "watches.json"
+WATCH_LOG = DATA / "watch_log.jsonl"
 OUT = ROOT / "docs" / "index.html"
 
 
@@ -57,7 +59,7 @@ def load_candidates() -> list[dict]:
 def fetch(search: core.Search, key: str) -> dict:
     params = {
         "engine": "google_flights",
-        "departure_id": config.ORIGIN,
+        "departure_id": search.origin or config.ORIGIN,
         "arrival_id": search.dest,
         "outbound_date": search.outbound,
         "return_date": search.inbound,
@@ -69,3 +71,24 @@ def fetch(search: core.Search, key: str) -> dict:
     url = config.SERPAPI_URL + "?" + urllib.parse.urlencode(params)
     with urllib.request.urlopen(url, timeout=60) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def load_watches() -> list[dict]:
+    return json.loads(WATCHES.read_text(encoding="utf-8")) if WATCHES.exists() else []
+
+
+def append_jsonl(path: Path, rows: list[dict]) -> None:
+    DATA.mkdir(exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def latest_by(rows: list[dict], key: str) -> dict:
+    """Neuester Eintrag je Schlüssel (z. B. je Preiswächter-Kennung)."""
+    out = {}
+    for r in rows:
+        k = r.get(key)
+        if k and (k not in out or r["checked_at"] >= out[k]["checked_at"]):
+            out[k] = r
+    return out
