@@ -13,6 +13,7 @@ class Search:
     dest: str
     outbound: str  # YYYY-MM-DD
     inbound: str
+    origin: str = ""   # leer = config.ORIGIN
 
 
 @dataclass
@@ -88,9 +89,9 @@ def parse_response(data: dict, search: Search, checked_at: str) -> Result:
         stops = max(len(legs) - 1, 0)
     return Result(
         checked_at=checked_at,
-        origin=config.ORIGIN,
+        origin=search.origin or config.ORIGIN,
         dest=search.dest,
-        dest_name=config.DESTINATIONS[search.dest][0],
+        dest_name=config.DESTINATIONS.get(search.dest, (search.dest,))[0],
         outbound=search.outbound,
         inbound=search.inbound,
         price=price,
