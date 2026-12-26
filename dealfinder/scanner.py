@@ -54,10 +54,24 @@ def valid(offers: list[dict]) -> list[dict]:
             if isinstance(o.get("price"), (int, float)) and o.get("departure_at") and o.get("return_at")]
 
 
+def trip_days(o: dict) -> int:
+    d1 = dt.date.fromisoformat(o["departure_at"][:10])
+    d2 = dt.date.fromisoformat(o["return_at"][:10])
+    return (d2 - d1).days
+
+
+def similar(offer: dict, others: list[dict]) -> list[dict]:
+    """Nur Angebote mit ähnlicher Reisedauer (±25 %, mind. ±2 Tage) –
+    ein Kurztrip wird nicht mit einem Monat Aufenthalt verglichen."""
+    n = trip_days(offer)
+    tol = max(2, round(n * 0.25))
+    return [o for o in others if abs(trip_days(o) - n) <= tol]
+
+
 def to_row(dest: str, month: str, offer: dict, checked_at: str, others: list[dict] | None = None) -> dict:
     """Bestpreis des Monats; dazu der Median der anderen Angebote im Monat
-    (andere Tage), um Ausreißer-Tage zu erkennen."""
-    prices = sorted(o["price"] for o in (others or []))
+    mit ähnlicher Reisedauer (andere Tage), um Ausreißer-Tage zu erkennen."""
+    prices = sorted(o["price"] for o in similar(offer, others or []))
     return {
         "month_median": statistics.median(prices) if len(prices) >= config.SCAN_MIN_OFFERS else None,
         "offers": len(prices),
