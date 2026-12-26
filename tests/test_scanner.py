@@ -45,6 +45,12 @@ class ScannerTests(unittest.TestCase):
         few = scanner.to_row("BKK", "2027-03", offer(95), "t", offers[:3])
         self.assertIsNone(few["month_median"])
 
+    def test_only_similar_trip_lengths(self):
+        best = offer(95)  # 14 Tage
+        long = [offer(400, ret="2027-04-20T09:00:00+03:00")] * 6   # 49 Tage – zählt nicht
+        row = scanner.to_row("BKK", "2027-03", best, "t", [best] + long)
+        self.assertIsNone(row["month_median"])
+
     def test_trim(self):
         h = [{"checked_at": "2026-01-01T00:00:00", "dest": "ASR", "month": "2027-03", "price": 1},
              {"checked_at": "2026-12-20T05:00:00", "dest": "ASR", "month": "2027-03", "price": 200},
