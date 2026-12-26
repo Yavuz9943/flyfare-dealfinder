@@ -18,9 +18,10 @@ import os
 import sys
 import urllib.error
 
-from . import config, core, report, scanner, season
-from .store import (CANDIDATES, OUT, ROOT, SCAN, append_history, fetch, load_candidates,
-                    load_deals, load_history, load_jsonl, save_deals, write_jsonl)
+from . import config, core, report, scanner, season, watch
+from .store import (CANDIDATES, OUT, ROOT, SCAN, WATCH_LOG, append_history, append_jsonl, fetch,
+                    latest_by, load_candidates, load_deals, load_history, load_jsonl, load_watches,
+                    save_deals, write_jsonl)
 
 
 def keep_active(deals: list[dict], today: dt.date) -> list[dict]:
@@ -68,16 +69,23 @@ def cmd_run() -> int:
     new_rows, new_deals, errors = [], [], 0
     if key:
         run = 0 if dt.datetime.now(dt.timezone.utc).hour < 12 else 1   # Morgen- oder Abendlauf
-        # Hälfte des Budgets für Scan-Kandidaten, Rest für die Rotation über alle Ziele
-        picks = [core.Search(c["dest"], c["outbound"], c["inbound"]) for c in cands][:max(1, limit // 2)]
-        picks += core.plan_searches(today, limit, run)
+        # a) Preiswächter zuerst: jede Kundenreise einmal am Tag
+        watches = watch.for_run(watch.due(load_watches(), today), limit, run)
+        errors += check_watches(watches, key, today, now)
+        budget = limit - len(watches)
+        # b) Rest: Hälfte für Scan-Kandidaten, dann Rotation über alle Ziele
+        picks = []
+        if budget > 0:
+            picks = [core.Search(c["dest"], c["outbound"], c["inbound"]) for c in cands][:max(1, budget // 2)]
+            picks += core.plan_searches(today, budget, run)
+        limit = budget
         seen, searches = set(), []
         for s in picks:
             k = (s.dest, s.outbound, s.inbound)
             if k not in seen:
                 seen.add(k)
                 searches.append(s)
-        searches = searches[:limit]
+        searches = searches[:max(limit, 0)]
         print(f"{len(searches)} Live-Prüfungen (Grenze {limit}).")
         for s in searches:
             try:
@@ -100,15 +108,50 @@ def cmd_run() -> int:
         append_history(new_rows)
 
     save_deals(keep_active(load_deals() + new_deals, today))
-    report.build(OUT, load_deals(), load_history(), now, demo=False, candidates=load_candidates(), season_prof=prof)
+    report.build(OUT, load_deals(), load_history(), now, demo=False, candidates=load_candidates(),
+                 season_prof=prof, watches=watch_status(today))
     print(f"Fertig: {len(new_rows)} Live-Preise, {len(new_deals)} neue Deals, {errors} Fehler.")
     return 0
+
+
+def check_watches(watches: list[dict], key: str, today: dt.date, now: str) -> int:
+    """Kundenreisen live prüfen, Empfehlung + fertige WhatsApp-Nachricht speichern."""
+    if not watches:
+        return 0
+    prev = latest_by(load_jsonl(WATCH_LOG), "watch_id")
+    rows, errors = [], 0
+    for w in watches:
+        try:
+            data = fetch(watch.to_search(w), key)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            print(f"  Preiswächter {w['id']}: Fehler – {e}")
+            errors += 1
+            continue
+        if data.get("error"):
+            print(f"  Preiswächter {w['id']}: SerpApi meldet – {data['error']}")
+            errors += 1
+            continue
+        row = core.parse_response(data, watch.to_search(w), now).to_dict()
+        adv = watch.advise(w, row, prev.get(w["id"]), today)
+        rows.append({**row, "watch_id": w["id"], "persons": w.get("persons", 1), **adv,
+                     "message": watch.message(w, row, adv)})
+        print(f"  Preiswächter {w['id']} {w['dest']}: {row['price']} € → {adv['rec']}" + (" (MELDEN)" if adv["alert"] else ""))
+    append_jsonl(WATCH_LOG, rows)
+    return errors
+
+
+def watch_status(today: dt.date) -> list[dict]:
+    """Neuester Stand je aktiver Kundenreise (für die Übersicht)."""
+    active = {w["id"] for w in watch.due(load_watches(), today)}
+    latest = latest_by(load_jsonl(WATCH_LOG), "watch_id")
+    return [latest[i] for i in sorted(active) if i in latest]
 
 
 def cmd_report() -> int:
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     prof = season.profile(load_jsonl(SCAN))
-    report.build(OUT, load_deals(), load_history(), now, demo=False, candidates=load_candidates(), season_prof=prof)
+    report.build(OUT, load_deals(), load_history(), now, demo=False, candidates=load_candidates(),
+                 season_prof=prof, watches=watch_status(dt.date.today()))
     print(f"Übersicht gebaut: {OUT}")
     return 0
 
