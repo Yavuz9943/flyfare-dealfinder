@@ -22,6 +22,7 @@ def months_ahead(today: dt.date, n: int) -> list[str]:
             y, m = y + 1, 1
     return out
 
+
 def fetch_month(dest: str, month: str, token: str) -> list[dict]:
     params = {
         "origin": config.ORIGIN,
@@ -30,7 +31,7 @@ def fetch_month(dest: str, month: str, token: str) -> list[dict]:
         "one_way": "false",
         "currency": "eur",
         "sorting": "price",
-        "limit": 30,
+        "limit": 100,
     }
     req = urllib.request.Request(
         config.TRAVELPAYOUTS_URL + "?" + urllib.parse.urlencode(params),
@@ -48,8 +49,18 @@ def cheapest(offers: list[dict]) -> dict | None:
     return min(ok, key=lambda o: o["price"]) if ok else None
 
 
-def to_row(dest: str, month: str, offer: dict, checked_at: str) -> dict:
+def valid(offers: list[dict]) -> list[dict]:
+    return [o for o in offers
+            if isinstance(o.get("price"), (int, float)) and o.get("departure_at") and o.get("return_at")]
+
+
+def to_row(dest: str, month: str, offer: dict, checked_at: str, others: list[dict] | None = None) -> dict:
+    """Bestpreis des Monats; dazu der Median der anderen Angebote im Monat
+    (andere Tage), um Ausreißer-Tage zu erkennen."""
+    prices = sorted(o["price"] for o in (others or []))
     return {
+        "month_median": statistics.median(prices) if len(prices) >= config.SCAN_MIN_OFFERS else None,
+        "offers": len(prices),
         "checked_at": checked_at,
         "dest": dest,
         "month": month,
@@ -67,13 +78,14 @@ def scan(token: str, today: dt.date, checked_at: str, pause: float = 0.15) -> tu
     for dest in config.DESTINATIONS:
         for month in months:
             try:
-                best = cheapest(fetch_month(dest, month, token))
+                offers = valid(fetch_month(dest, month, token))
+                best = cheapest(offers)
             except Exception as e:  # Netzwerk, Limit, kaputte Antwort
                 errors += 1
                 print(f"  Scan {dest} {month}: Fehler – {e}")
                 continue
             if best:
-                row = to_row(dest, month, best, checked_at)
+                row = to_row(dest, month, best, checked_at, offers)
                 if row["outbound"] > today.isoformat():
                     rows.append(row)
             time.sleep(pause)
@@ -88,15 +100,24 @@ def usual_price(dest: str, month: str, rows: list[dict]) -> float | None:
 
 
 def candidates(current: list[dict], history: list[dict]) -> list[dict]:
-    """Scan-Treffer, die deutlich unter dem üblichen Preis desselben Monats liegen."""
+    """Scan-Treffer, die deutlich unter dem üblichen Preis liegen. Zwei Vergleiche:
+    1. gegen frühere Scans desselben Ziels im selben Reisemonat (Preissturz)
+    2. gegen die anderen Tage im selben Monat (Ausreißer-Tag)
+    Es zählt der größere Rabatt."""
     out = []
     for r in current:
+        gut = config.REGIONS[config.region(r["dest"])]["gut"]
+        checks = []
         usual = usual_price(r["dest"], r["month"], history)
-        if not usual:
+        if usual:
+            checks.append((1 - r["price"] / usual, usual, "Preissturz ggü. Vortagen"))
+        if r.get("month_median"):
+            checks.append((1 - r["price"] / r["month_median"], r["month_median"], "billigster Tag im Monat"))
+        if not checks:
             continue
-        discount = 1 - r["price"] / usual
-        if discount >= config.REGIONS[config.region(r["dest"])]["gut"]:
-            out.append({**r, "usual": round(usual), "scan_discount": round(discount, 3),
+        discount, base, why = max(checks)
+        if discount >= gut:
+            out.append({**r, "usual": round(base), "scan_discount": round(discount, 3), "why": why,
                         "dest_name": config.DESTINATIONS[r["dest"]][0]})
     return sorted(out, key=lambda c: -c["scan_discount"])
 
