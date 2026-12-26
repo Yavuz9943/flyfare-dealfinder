@@ -35,6 +35,16 @@ class ScannerTests(unittest.TestCase):
         past = [scanner.to_row("ASR", "2027-07", offer(400), f"2026-12-{d}T05:00:00") for d in (18, 19, 20)]
         self.assertEqual(scanner.candidates([scanner.to_row("ASR", "2027-02", offer(150), "t")], past), [])
 
+    def test_cheapest_day_in_month(self):
+        offers = [offer(p) for p in (95, 210, 220, 200, 230, 215)]
+        row = scanner.to_row("BKK", "2027-03", offer(95), "t", offers)
+        self.assertEqual(row["month_median"], 212.5)
+        c = scanner.candidates([row], [])   # ohne Verlauf, nur Tagesvergleich
+        self.assertEqual(len(c), 1)
+        self.assertEqual(c[0]["why"], "billigster Tag im Monat")
+        few = scanner.to_row("BKK", "2027-03", offer(95), "t", offers[:3])
+        self.assertIsNone(few["month_median"])
+
     def test_trim(self):
         h = [{"checked_at": "2026-01-01T00:00:00", "dest": "ASR", "month": "2027-03", "price": 1},
              {"checked_at": "2026-12-20T05:00:00", "dest": "ASR", "month": "2027-03", "price": 200},
