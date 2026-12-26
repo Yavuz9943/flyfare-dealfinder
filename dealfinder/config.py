@@ -8,36 +8,41 @@ liest alles von hier.
 ORIGIN = "FRA"
 ORIGIN_NAME = "Frankfurt"
 
-# Ziele, sortiert nach geschätzter Nachfrage ab Deutschland (wichtigste zuerst).
-# IATA-Code -> (Name, Stufe)
-#   A = jeden Tag prüfen
-#   B = jeden 2. Tag
-#   C = 2x pro Woche (Montag und Donnerstag)
-# Kleine Flughäfen mit wenig Verbindungen sind bewusst raus (bei Bedarf wieder rein).
+# Ziele ab Frankfurt. IATA-Code -> (Name, Stufe)
+#   A = jeden Tag prüfen, B = jeden 2. Tag, C = 2x pro Woche (Mo + Do)
+# Reihenfolge = Wichtigkeit (wichtigste zuerst). Die Region steht in REGION_OF.
 DESTINATIONS = {
-    # Stufe A – größte Nachfrage
+    # --- Stufe A: größte Nachfrage oder große Preissprünge ---
     "AYT": ("Antalya", "A"),
+    "PMI": ("Palma de Mallorca", "A"),
     "IST": ("Istanbul Airport", "A"),
+    "BKK": ("Bangkok", "A"),
+    "JFK": ("New York", "A"),
+    "BCN": ("Barcelona", "A"),
     "SAW": ("Istanbul Sabiha Gökçen", "A"),
-    "ADB": ("Izmir", "A"),
-    "ESB": ("Ankara", "A"),
-    "ASR": ("Kayseri", "A"),
-    "GZT": ("Gaziantep", "A"),
-    "COV": ("Adana-Mersin (Çukurova)", "A"),
-    # Stufe B – hohe Nachfrage
-    "DLM": ("Dalaman", "B"),
-    "BJV": ("Bodrum", "B"),
-    "TZX": ("Trabzon", "B"),
-    "DIY": ("Diyarbakır", "B"),
-    "KYA": ("Konya", "B"),
-    "SZF": ("Samsun", "B"),
-    # Stufe C – mittlere Nachfrage
-    "MLX": ("Malatya", "C"),
-    "GZP": ("Gazipaşa-Alanya", "C"),
-    "HTY": ("Hatay", "C"),
-    "ERZ": ("Erzurum", "C"),
-    "VAN": ("Van", "C"),
-    "GNY": ("Şanlıurfa", "C"),
+    "DXB": ("Dubai", "A"),
+    # --- Stufe B ---
+    "LIS": ("Lissabon", "B"),
+    "FCO": ("Rom", "B"),
+    "ATH": ("Athen", "B"),
+    "TFS": ("Teneriffa", "B"),
+    "CUN": ("Cancún", "B"),
+    "ADB": ("Izmir", "B"),
+    "ESB": ("Ankara", "B"),
+    "HND": ("Tokio", "B"),
+    "DPS": ("Bali", "B"),
+    "LHR": ("London", "B"),
+    # --- Stufe C ---
+    "HER": ("Kreta (Heraklion)", "C"),
+    "MAD": ("Madrid", "C"),
+    "PUJ": ("Punta Cana", "C"),
+    "MLE": ("Malediven", "C"),
+    "ASR": ("Kayseri", "C"),
+    "GZT": ("Gaziantep", "C"),
+    "COV": ("Adana-Mersin (Çukurova)", "C"),
+    "DLM": ("Dalaman", "C"),
+    "BJV": ("Bodrum", "C"),
+    "TZX": ("Trabzon", "C"),
 }
 
 # Reisedaten: Jeden Tag wird eine andere Kombination geprüft, damit über
@@ -58,14 +63,18 @@ DATE_WINDOWS = [
 #   gut    = "Guter Preis"  – nur in der Übersicht, nicht an Kunden
 #   top    = "Top-Deal"     – wird verschickt
 #   fehler = "Fehlerpreis"  – sofort verschicken, oft schnell weg
+#   gut_low = "Guter Preis" schon ab hier, wenn Google den Preis selbst als
+#             "niedrig" einstuft
 REGIONS = {
-    "Türkei":    {"gut": 0.20, "top": 0.30, "fehler": 0.55},
-    "Europa":    {"gut": 0.30, "top": 0.45, "fehler": 0.65},
-    "Fernreise": {"gut": 0.40, "top": 0.55, "fehler": 0.75},
+    "Türkei":    {"gut": 0.20, "gut_low": 0.15, "top": 0.30, "fehler": 0.55},
+    "Europa":    {"gut": 0.30, "gut_low": 0.25, "top": 0.45, "fehler": 0.65},
+    "Fernreise": {"gut": 0.40, "gut_low": 0.30, "top": 0.55, "fehler": 0.75},
 }
 DEFAULT_REGION = "Türkei"
-# Ziele außerhalb der Türkei hier eintragen, z. B. "BKK": "Fernreise"
-REGION_OF = {}
+REGION_OF = {
+    **{c: "Europa" for c in ("PMI", "BCN", "LIS", "FCO", "ATH", "TFS", "LHR", "HER", "MAD")},
+    **{c: "Fernreise" for c in ("BKK", "JFK", "DXB", "CUN", "HND", "DPS", "PUJ", "MLE")},
+}
 
 
 def region(dest: str) -> str:
@@ -101,6 +110,10 @@ SCAN_MONTHS_AHEAD = 12
 # desselben Ziels im selben Reisemonat liegt wie die Stufe "gut" der Region.
 # Dafür braucht es so viele frühere Scans dieses Monats:
 SCAN_MIN_POINTS = 3
+# Zusätzlich innerhalb eines Monats: der billigste Tag gegenüber den anderen
+# Tagen desselben Monats (findet Ausreißer sofort, ohne Verlauf).
+# Dafür braucht es so viele verschiedene Angebote im Monat:
+SCAN_MIN_OFFERS = 5
 # Scan-Verlauf so viele Tage aufheben (pro Tag, Ziel und Monat nur der Bestpreis)
 SCAN_KEEP_DAYS = 45
 TRAVELPAYOUTS_URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
