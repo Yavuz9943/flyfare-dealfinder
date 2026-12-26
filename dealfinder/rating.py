@@ -38,7 +38,7 @@ def tier(discount: float, dest: str, stops: int | None, level: str | None) -> st
         name = "Fehlerpreis"
     elif discount >= t["top"]:
         name = "Top-Deal"
-    elif discount >= t["gut"]:
+    elif discount >= t["gut"] or (level == "low" and discount >= t["gut_low"]):
         name = "Guter Preis"
     else:
         return None
