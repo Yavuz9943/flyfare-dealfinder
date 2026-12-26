@@ -50,6 +50,8 @@ def deal_card(d: dict) -> str:
 def latest_rows(history: list[dict]) -> str:
     latest = {}
     for h in history:
+        if h["dest"] not in config.DESTINATIONS:  # Ziel inzwischen entfernt
+            continue
         if h["dest"] not in latest or h["checked_at"] > latest[h["dest"]]["checked_at"]:
             latest[h["dest"]] = h
     rows = []
@@ -75,7 +77,7 @@ def candidate_rows(cands: list[dict]) -> str:
         rows.append(
             f"<tr><td>{e(c['dest_name'])} ({e(c['dest'])})</td><td>{de_date(c['outbound'])} – {de_date(c['inbound'])}</td>"
             f"<td class=\"num\">{round(c['price'])} €</td><td class=\"num\">{e(c['usual'])} €</td>"
-            f"<td class=\"low\">−{round(c['scan_discount'] * 100)} %</td><td>{e(c.get('airline') or '–')}</td>"
+            f"<td class=\"low\">−{round(c['scan_discount'] * 100)} % <span class=\"muted\">({e(c.get('why', ''))})</span></td><td>{e(c.get('airline') or '–')}</td>"
             f"<td><a href=\"{e(link)}\" target=\"_blank\" rel=\"noopener\">prüfen</a></td></tr>"
         )
     return "\n".join(rows)
