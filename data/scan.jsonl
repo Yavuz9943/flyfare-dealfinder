@@ -325,7 +325,7 @@
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "ESB", "month": "2027-04", "price": 181, "outbound": "2027-04-01", "inbound": "2027-04-08", "airline": "VF", "transfers": 1}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "ESB", "month": "2027-07", "price": 237, "outbound": "2027-07-01", "inbound": "2027-07-04", "airline": "RO", "transfers": 2}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "ESB", "month": "2027-08", "price": 169, "outbound": "2027-08-20", "inbound": "2027-09-20", "airline": "VF", "transfers": 0}
-{"checked_at": "2026-12-26T05:53:31+00:00", "dest": "ESB", "month": "2027-10", "price": 197, "outbound": "2027-10-15", "inbound": "2027-10-18", "airline": "VF", "transfers": 0}
+{"checked_at": "2026-12-26T16:43:47+00:00", "dest": "ESB", "month": "2027-10", "price": 184, "outbound": "2027-10-15", "inbound": "2027-10-18", "airline": "VF", "transfers": 0}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "GZT", "month": "2027-02", "price": 204, "outbound": "2027-02-01", "inbound": "2027-02-21", "airline": "PC", "transfers": 1}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "COV", "month": "2026-12", "price": 423, "outbound": "2026-12-27", "inbound": "2026-12-30", "airline": "XQ", "transfers": 1}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "COV", "month": "2027-01", "price": 226, "outbound": "2027-01-09", "inbound": "2027-01-16", "airline": "PC", "transfers": 1}
@@ -345,3 +345,4 @@
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "GZP", "month": "2027-07", "price": 366, "outbound": "2027-07-05", "inbound": "2027-07-12", "airline": "PC", "transfers": 1}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "GZP", "month": "2027-10", "price": 348, "outbound": "2027-10-29", "inbound": "2027-11-01", "airline": "TK", "transfers": 1}
 {"checked_at": "2026-12-26T05:53:31+00:00", "dest": "GZP", "month": "2027-11", "price": 344, "outbound": "2027-11-01", "inbound": "2027-11-04", "airline": "TK", "transfers": 1}
+{"checked_at": "2026-12-26T16:43:47+00:00", "dest": "ASR", "month": "2027-08", "price": 253, "outbound": "2027-08-22", "inbound": "2027-09-19", "airline": "XQ", "transfers": 0}
