@@ -1296,7 +1296,7 @@
 {"month_median": 135, "offers": 5, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-04", "price": 106, "outbound": "2027-04-01", "inbound": "2027-04-09", "airline": "VF", "transfers": 0}
 {"month_median": 169, "offers": 5, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-05", "price": 132, "outbound": "2027-05-19", "inbound": "2027-05-23", "airline": "RO", "transfers": 1}
 {"month_median": null, "offers": 4, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-06", "price": 120, "outbound": "2027-06-16", "inbound": "2027-06-20", "airline": "RO", "transfers": 1}
-{"month_median": null, "offers": 4, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-07", "price": 136, "outbound": "2027-07-01", "inbound": "2027-07-06", "airline": "RO", "transfers": 1}
+{"month_median": null, "offers": 3, "checked_at": "2026-12-31T16:55:50+00:00", "dest": "IST", "month": "2027-07", "price": 132, "outbound": "2027-07-05", "inbound": "2027-07-19", "airline": "RO", "transfers": 1}
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-08", "price": 129, "outbound": "2027-08-24", "inbound": "2027-09-04", "airline": "JU", "transfers": 1}
 {"month_median": null, "offers": 3, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-09", "price": 110, "outbound": "2027-09-28", "inbound": "2027-10-10", "airline": "JU", "transfers": 1}
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "IST", "month": "2027-11", "price": 184, "outbound": "2027-11-05", "inbound": "2027-11-12", "airline": "RO", "transfers": 1}
@@ -1313,7 +1313,7 @@
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "BKK", "month": "2027-11", "price": 548, "outbound": "2027-11-11", "inbound": "2027-11-27", "airline": "SV", "transfers": 1}
 {"month_median": 449, "offers": 19, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "JFK", "month": "2027-01", "price": 417, "outbound": "2027-01-27", "inbound": "2027-02-03", "airline": "TP", "transfers": 1}
 {"month_median": null, "offers": 3, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "JFK", "month": "2027-02", "price": 406, "outbound": "2027-02-12", "inbound": "2027-02-26", "airline": "TP", "transfers": 1}
-{"month_median": null, "offers": 3, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "JFK", "month": "2027-03", "price": 411, "outbound": "2027-03-02", "inbound": "2027-03-16", "airline": "TP", "transfers": 1}
+{"month_median": null, "offers": 4, "checked_at": "2026-12-31T16:55:50+00:00", "dest": "JFK", "month": "2027-03", "price": 407, "outbound": "2027-03-01", "inbound": "2027-03-15", "airline": "TP", "transfers": 1}
 {"month_median": null, "offers": 4, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "JFK", "month": "2027-04", "price": 405, "outbound": "2027-04-10", "inbound": "2027-04-13", "airline": "TP", "transfers": 1}
 {"month_median": null, "offers": 2, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "JFK", "month": "2027-05", "price": 466, "outbound": "2027-05-22", "inbound": "2027-06-04", "airline": "AA", "transfers": 1}
 {"month_median": null, "offers": 2, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "JFK", "month": "2027-07", "price": 548, "outbound": "2027-07-14", "inbound": "2027-07-31", "airline": "TP", "transfers": 1}
@@ -1373,7 +1373,7 @@
 {"month_median": null, "offers": 2, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-04", "price": 196, "outbound": "2027-04-10", "inbound": "2027-04-18", "airline": "FR", "transfers": 0}
 {"month_median": null, "offers": 3, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-05", "price": 223, "outbound": "2027-05-14", "inbound": "2027-05-23", "airline": "U2", "transfers": 1}
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-06", "price": 244, "outbound": "2027-06-12", "inbound": "2027-06-19", "airline": "FR", "transfers": 0}
-{"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-07", "price": 304, "outbound": "2027-07-05", "inbound": "2027-07-15", "airline": "AL", "transfers": 1}
+{"month_median": null, "offers": 2, "checked_at": "2026-12-31T16:55:50+00:00", "dest": "TFS", "month": "2027-07", "price": 282, "outbound": "2027-07-07", "inbound": "2027-07-12", "airline": "KL", "transfers": 1}
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-08", "price": 290, "outbound": "2027-08-11", "inbound": "2027-08-21", "airline": "X3", "transfers": 0}
 {"month_median": null, "offers": 2, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-09", "price": 196, "outbound": "2027-09-04", "inbound": "2027-09-15", "airline": "MW", "transfers": 0}
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TFS", "month": "2027-10", "price": 250, "outbound": "2027-10-16", "inbound": "2027-11-14", "airline": "FR", "transfers": 2}
@@ -1446,3 +1446,6 @@
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "DLM", "month": "2027-07", "price": 284, "outbound": "2027-07-12", "inbound": "2027-07-22", "airline": "RO", "transfers": 2}
 {"month_median": null, "offers": 2, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "BJV", "month": "2027-06", "price": 275, "outbound": "2027-06-28", "inbound": "2027-07-04", "airline": "AL", "transfers": 1}
 {"month_median": null, "offers": 1, "checked_at": "2026-12-31T06:03:43+00:00", "dest": "TZX", "month": "2027-01", "price": 325, "outbound": "2027-01-01", "inbound": "2027-01-06", "airline": "VF", "transfers": 1}
+{"month_median": null, "offers": 1, "checked_at": "2026-12-31T16:55:50+00:00", "dest": "AYT", "month": "2027-11", "price": 275, "outbound": "2027-11-01", "inbound": "2027-11-04", "airline": "LH", "transfers": 1}
+{"month_median": null, "offers": 2, "checked_at": "2026-12-31T16:55:50+00:00", "dest": "JFK", "month": "2027-06", "price": 470, "outbound": "2027-06-09", "inbound": "2027-06-16", "airline": "IB", "transfers": 1}
+{"month_median": null, "offers": 1, "checked_at": "2026-12-31T16:55:50+00:00", "dest": "DPS", "month": "2027-09", "price": 710, "outbound": "2027-09-10", "inbound": "2027-09-25", "airline": "EY", "transfers": 1}
